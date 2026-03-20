@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>딸깍 엔진</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      margin: 40px;
+      background: #111;
+      color: #f5f5f5;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: #fff;
+      color: #111;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    #result {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 14px;
+      background: #1c1c1c;
+      white-space: pre-wrap;
+      line-height: 1.7;
+      font-size: 16px;
+      min-height: 240px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎲 딸깍 엔진</h1>
+  <button onclick="generate()">딸깍</button>
+
+  <pre id="result">버튼을 누르면 5줄 트리트먼트가 나옵니다.</pre>
+
+  <script>
+    async function generate() {
+      const res = await fetch('library.json');
+      const data = await res.json();
+
+      function pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      const situation = pick(data.situations);
+      const desire = pick(data.desires);
+      const tension = pick(data.tensions);
+      const world = pick(data.worlds);
+      const character = pick(data.characters);
+
+      const title = `${world}의 ${character}`;
+
+      const lines = [
+        `[제목]\n${title}`,
+        `[5줄 트리트먼트]\n${world}에서 ${character} 사이에 ${situation} 상황이 발생한다.`,
+        `주인공은 ${desire} 하지만, 일은 생각보다 더 크게 번지기 시작한다.`,
+        `특히 "${tension}" 갈등이 드러나면서 관계와 선택이 동시에 흔들린다.`,
+        `결정적인 순간, 누구도 피할 수 없는 선택이 눈앞에 놓인다.`,
+        `그리고 마지막에 내려진 선택은 앞으로의 모든 관계를 완전히 바꿔버린다.`
+      ];
+
+      document.getElementById("result").textContent = lines.join("\n\n");
+    }
+  </script>
+</body>
+</html>
